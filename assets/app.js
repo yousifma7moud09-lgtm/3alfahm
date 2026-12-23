@@ -205,7 +205,7 @@
 
   if (intro) {
     // the burger builds itself in ~2.2s, then the name shows and the site opens
-    setTimeout(endIntro, 2350);
+    setTimeout(endIntro, 2450);
     intro.addEventListener('click', endIntro);
     window.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') endIntro();
