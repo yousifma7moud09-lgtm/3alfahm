@@ -108,89 +108,56 @@ ul{margin:0;padding:0;list-style:none}
   100%{opacity:0;transform:translateY(-88vh) scale(1.15)}
 }
 
-/* the burger */
-.burger{
-  position:relative;width:clamp(210px,52vw,300px);height:196px;margin-bottom:26px;
-  animation:settle .5s var(--ease) 1.86s both,burgerOut .5s ease 2.06s forwards;
+/* the burger: real photo + fire */
+.bhero{
+  position:relative;width:clamp(200px,50vw,272px);aspect-ratio:1;display:grid;place-items:center;
+  margin-bottom:24px;animation:bheroIn .85s var(--ease) .12s both;
 }
-@keyframes settle{
-  0%{transform:scaleY(1)}
-  45%{transform:scaleY(.92) scaleX(1.05)}
-  100%{transform:scaleY(1) scaleX(1)}
+@keyframes bheroIn{
+  0%{opacity:0;transform:scale(.78) rotate(-5deg);filter:brightness(.35)}
+  55%{opacity:1;filter:brightness(1.18)}
+  100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}
 }
-@keyframes burgerOut{to{opacity:0;transform:translateY(-16px) scale(.86)}}
-.bl{
-  position:absolute;left:0;right:0;margin-inline:auto;opacity:0;
-  animation:drop .44s cubic-bezier(.26,.9,.3,1.2) forwards;
+.bhero__img{
+  position:relative;z-index:3;width:100%;height:100%;object-fit:cover;border-radius:50%;
+  border:2px solid rgba(255,150,60,.5);
+  box-shadow:0 0 0 7px rgba(255,107,0,.07),0 24px 70px -14px rgba(255,70,0,.55);
+  animation:imgGlow 2.4s ease-in-out infinite alternate;
 }
-@keyframes drop{
-  0%{opacity:0;transform:translateY(-130px) scale(.96) rotate(-4deg)}
-  55%{opacity:1;transform:translateY(4px) scale(1.02) rotate(1deg)}
-  78%{transform:translateY(-5px) rotate(-.5deg)}
-  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+@keyframes imgGlow{
+  from{box-shadow:0 0 0 7px rgba(255,107,0,.06),0 20px 60px -16px rgba(255,70,0,.45)}
+  to{box-shadow:0 0 0 10px rgba(255,140,40,.12),0 26px 80px -10px rgba(255,90,0,.7)}
 }
-.bl--bun-bottom{
-  bottom:0;height:38px;width:100%;border-radius:7px 7px 13px 13px/6px 6px 17px 17px;
-  background:linear-gradient(180deg,#efb878,#b9702c);
-  box-shadow:inset 0 -6px 12px rgba(0,0,0,.3);animation-delay:.12s;
+.bhero__fire{
+  position:absolute;inset:-15%;border-radius:50%;z-index:1;opacity:.8;
+  background:conic-gradient(from 0deg,#ff3d00,#ffb300,#ff6b00,#ff2d00,#ffd166,#ff6b00,#ff3d00);
+  filter:blur(20px);animation:spin 3.6s linear infinite;
 }
-.bl--patty{
-  bottom:27px;height:32px;width:106%;border-radius:14px;
-  background:linear-gradient(180deg,#6b3d24,#301b10);
-  box-shadow:inset 0 -4px 10px rgba(0,0,0,.6),inset 0 4px 8px rgba(255,255,255,.08);animation-delay:.44s;
+.bhero__fire--2{
+  inset:-3%;z-index:2;opacity:.6;filter:blur(13px);
+  animation:spin 2.4s linear infinite reverse,flick .5s ease-in-out infinite alternate;
 }
-.bl--cheese{
-  bottom:55px;height:14px;width:108%;border-radius:5px 5px 3px 3px;
-  background:linear-gradient(180deg,#ffdb6b,#efa215);animation-delay:.68s;
+.bhero__ring{
+  position:absolute;inset:-8%;border-radius:50%;z-index:2;
+  border:1px dashed rgba(255,175,90,.35);animation:spin 10s linear infinite;
 }
-.bl--cheese::after{
-  content:"";position:absolute;top:calc(100% - 2px);inset-inline:0;height:16px;
-  background-image:radial-gradient(circle at 50% 0,#ffcb3d 9px,transparent 10px);
-  background-size:30px 20px;background-repeat:repeat-x;background-position:center top;opacity:.97;
+.bhero__flame{
+  position:absolute;bottom:-6%;width:13%;height:30%;z-index:4;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 100%,#fffbe0 0%,#ffd166 22%,#ff8a1e 48%,#ff3d00 74%,rgba(255,60,0,0) 78%);
+  border-radius:50% 50% 46% 46%/72% 72% 28% 28%;
+  filter:blur(2.5px);transform-origin:50% 100%;
+  animation:flick .45s ease-in-out infinite alternate;
 }
-.bl--tomato{
-  bottom:67px;height:13px;width:100%;border-radius:7px;
-  background:linear-gradient(180deg,#f4614a,#bf2f1e);animation-delay:.9s;
+.bhero__flame--1{left:1%;height:24%;animation-delay:.02s}
+.bhero__flame--2{left:18%;height:32%;animation-delay:.14s}
+.bhero__flame--3{left:43%;height:38%;bottom:-9%;animation-delay:.26s}
+.bhero__flame--4{right:18%;height:31%;animation-delay:.08s}
+.bhero__flame--5{right:1%;height:25%;animation-delay:.2s}
+@keyframes flick{
+  from{transform:scale(.86,1.06) translateY(2px) skewX(-3deg);opacity:.75}
+  to{transform:scale(1.08,.9) translateY(-5px) skewX(3deg);opacity:1}
 }
-.bl--lettuce{
-  bottom:78px;height:15px;width:110%;border-radius:8px 8px 14px 14px;
-  background:linear-gradient(180deg,#8ad35f,#3d8b31);animation-delay:1.04s;
-}
-.bl--lettuce::after{
-  content:"";position:absolute;top:100%;inset-inline:0;height:9px;
-  background:radial-gradient(circle at 10% 0,#5aa93d 45%,transparent 46%) 0 0/22px 14px repeat-x;
-  opacity:.95;
-}
-.bl--sauce{
-  bottom:91px;height:9px;width:94%;border-radius:5px;
-  background:linear-gradient(180deg,#ff9a3c,#ff6b00);animation-delay:1.18s;
-}
-.bl--bun-top{
-  bottom:98px;height:74px;width:100%;
-  border-radius:50% 50% 12px 12px/64% 64% 10px 10px;
-  background:linear-gradient(180deg,#f8c983,#cb8238);
-  box-shadow:inset 0 -8px 14px rgba(0,0,0,.2),inset 0 8px 12px rgba(255,255,255,.22);
-  animation-delay:1.34s;
-}
-.bl--bun-top .seeds{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 30% 32%,#fff4dd 2.2px,transparent 2.6px),
-    radial-gradient(circle at 46% 22%,#fff4dd 2px,transparent 2.4px),
-    radial-gradient(circle at 62% 34%,#fff4dd 2.2px,transparent 2.6px),
-    radial-gradient(circle at 38% 52%,#fff4dd 2px,transparent 2.4px),
-    radial-gradient(circle at 55% 56%,#fff4dd 1.9px,transparent 2.3px),
-    radial-gradient(circle at 70% 22%,#fff4dd 1.8px,transparent 2.2px),
-    radial-gradient(circle at 22% 50%,#fff4dd 1.8px,transparent 2.2px);
-  opacity:.85;
-}
-.burger__shadow{
-  position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:104%;height:20px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(4px);
-  animation:shadowIn .5s ease 1.7s both;
-}
-@keyframes shadowIn{from{opacity:0;transform:translateX(-50%) scale(.7)}to{opacity:1;transform:translateX(-50%) scale(1)}}
-.intro__namewrap{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:nameIn .55s var(--ease) 1.98s forwards}
+.intro__namewrap{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:nameIn .55s var(--ease) 1.35s forwards}
 @keyframes nameIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .intro__name{
   font-size:clamp(42px,11vw,74px);font-weight:900;line-height:1;
