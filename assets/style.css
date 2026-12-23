@@ -95,7 +95,9 @@ ul{margin:0;padding:0;list-style:none}
   animation:glowPulse 2.4s ease-in-out infinite alternate;
 }
 @keyframes glowPulse{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
-.intro__inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.intro__inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bhero3d{width:clamp(290px,80vw,460px);height:clamp(290px,80vw,460px);position:relative}
+.bhero3d canvas{width:100%!important;height:100%!important;display:block}
 .intro__embers{position:absolute;inset:0;z-index:1;pointer-events:none}
 .ember{
   position:absolute;bottom:-20px;border-radius:50%;
@@ -119,50 +121,19 @@ ul{margin:0;padding:0;list-style:none}
   100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}
 }
 .bhero__stack{
-  position:relative;z-index:3;width:100%;height:100%;border-radius:50%;overflow:hidden;
-  border:2px solid rgba(255,150,60,.5);
-  background:#0a0806 url("../img/intro-burger.jpg") center/cover no-repeat;
-  box-shadow:0 0 0 7px rgba(255,107,0,.07),0 24px 70px -14px rgba(255,70,0,.55);
-  animation:imgGlow 2.4s ease-in-out infinite alternate;
+  position:relative;z-index:3;width:100%;height:100%;
 }
-.bhero__slice{
-  position:absolute;left:0;right:0;top:calc(var(--i) * 16.667%);height:17.3%;overflow:hidden;z-index:2;
+.bhero__layer{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;
+  filter:drop-shadow(0 14px 22px rgba(255,80,0,.35));
+  animation:layerDrop .46s cubic-bezier(.22,.9,.3,1.18) forwards;
+  animation-delay:var(--d);
 }
-.bhero__slice::before{
-  content:"";position:absolute;inset:0;background:#0a0806;
-  animation:coverOut .2s cubic-bezier(.45,0,.3,1) forwards;
-}
-.bhero__slice:nth-child(1){animation-delay:1.63s}
-.bhero__slice:nth-child(1)::before{animation-delay:1.63s}
-.bhero__slice:nth-child(2)::before{animation-delay:1.31s}
-.bhero__slice:nth-child(3)::before{animation-delay:.99s}
-.bhero__slice:nth-child(4)::before{animation-delay:.67s}
-.bhero__slice:nth-child(5)::before{animation-delay:.35s}
-.bhero__slice:nth-child(6)::before{animation-delay:.03s}
-@keyframes coverOut{
-  0%{transform:translateY(0);opacity:1}
-  85%{opacity:1}
-  100%{transform:translateY(-104%);opacity:0}
-}
-.bhero__edge{
-  position:absolute;left:-4%;right:-4%;height:30px;z-index:5;pointer-events:none;
-  background:linear-gradient(to top,rgba(255,150,50,.9),rgba(255,90,0,.45) 45%,rgba(255,90,0,0));
-  filter:blur(2px);animation:edgeRise 1.83s linear both;
-}
-@keyframes edgeRise{
-  0%{bottom:0;opacity:0}
-  1.6%{bottom:0;opacity:1}
-  12.6%{bottom:16.667%}
-  19.1%{bottom:16.667%}
-  30.1%{bottom:33.333%}
-  36.6%{bottom:33.333%}
-  47.5%{bottom:50%}
-  54.1%{bottom:50%}
-  65%{bottom:66.667%}
-  71.6%{bottom:66.667%}
-  82.5%{bottom:83.333%}
-  89.1%{bottom:83.333%;opacity:1}
-  100%{bottom:100%;opacity:0}
+@keyframes layerDrop{
+  0%{opacity:0;transform:translateY(-58px) scale(.985)}
+  55%{opacity:1;transform:translateY(7px) scale(1)}
+  78%{transform:translateY(-3px)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
 }
 .bhero__plate{
   position:absolute;bottom:-5%;width:78%;height:9%;border-radius:50%;z-index:2;
@@ -171,17 +142,15 @@ ul{margin:0;padding:0;list-style:none}
 }
 @keyframes plateIn{from{opacity:0;transform:scaleX(.5)}to{opacity:1;transform:scaleX(1)}}
 .bhero__fire{
-  position:absolute;inset:-15%;border-radius:50%;z-index:1;opacity:.8;
+  position:absolute;inset:-15%;border-radius:50%;z-index:1;opacity:.55;
+  -webkit-mask-image:radial-gradient(circle at 50% 52%,transparent 40%,#000 66%);
+  mask-image:radial-gradient(circle at 50% 52%,transparent 40%,#000 66%);
   background:conic-gradient(from 0deg,#ff3d00,#ffb300,#ff6b00,#ff2d00,#ffd166,#ff6b00,#ff3d00);
   filter:blur(20px);animation:spin 3.6s linear infinite;
 }
 .bhero__fire--2{
-  inset:-3%;z-index:2;opacity:.6;filter:blur(13px);
+  inset:-3%;z-index:2;opacity:.4;filter:blur(13px);
   animation:spin 2.4s linear infinite reverse,flick .5s ease-in-out infinite alternate;
-}
-.bhero__ring{
-  position:absolute;inset:-8%;border-radius:50%;z-index:2;
-  border:1px dashed rgba(255,175,90,.35);animation:spin 10s linear infinite;
 }
 .bhero__flame{
   position:absolute;bottom:-6%;width:13%;height:30%;z-index:4;pointer-events:none;
@@ -199,7 +168,8 @@ ul{margin:0;padding:0;list-style:none}
   from{transform:scale(.86,1.06) translateY(2px) skewX(-3deg);opacity:.75}
   to{transform:scale(1.08,.9) translateY(-5px) skewX(3deg);opacity:1}
 }
-.intro__namewrap{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:nameIn .55s var(--ease) 1.86s forwards}
+.intro__namewrap{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
+.intro__namewrap.is-on{animation:nameIn .7s var(--ease) forwards}
 @keyframes nameIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .intro__name{
   font-size:clamp(42px,11vw,74px);font-weight:900;line-height:1;

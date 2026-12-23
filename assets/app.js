@@ -4,97 +4,97 @@
 
   /* ---------------- menu data (from the restaurant's official menu) ---------------- */
   var MENU = [
-    { id: 'beef', name: 'برجر لحمة', note: 'لحمة مشوية على الفحم، عيش طازة وصوصات بيتنا.', items: [
-      { n: 'Original Cheese Burger', p: '118 – 143' },
-      { n: 'Sweet Pulled Burger', p: '143 – 169' },
-      { n: 'Cowboy Burger', p: '136 – 163' },
-      { n: 'House Burger', p: '145 – 170' },
-      { n: 'Nachos Burger', p: '137 – 163' },
-      { n: 'Super Star Burger', p: '138 – 164' },
-      { n: 'Fire Fingers Burger', p: '137 – 165' },
-      { n: 'Cordon Burger', p: '156 – 179' },
-      { n: 'Burger & Steak', p: '192 – 202' },
-      { n: 'El Baladi Youkal Burger', p: '171 – 193' },
-      { n: 'Arab 92', p: '153 – 175' }
+    { id: 'beef', name: 'برجر لحمة', note: 'الأسعار للـ ١٨٠ جم – ٢٥٠ جم.', items: [
+      { n: 'Original Cheese Burger', p: '147 – 187' },
+      { n: 'Sweet Pulled Burger', p: '176 – 210', isNew: true },
+      { n: 'Cowboy Burger', p: '167 – 202' },
+      { n: 'House Burger', p: '174 – 206' },
+      { n: 'Nachos Burger', p: '170 – 202' },
+      { n: 'Super Star Burger', p: '169 – 202' },
+      { n: 'Fire Fingers Burger', p: '170 – 205' },
+      { n: 'Cordon Burger', p: '190 – 211' },
+      { n: 'El Balady Box', p: '203 – 230' },
+      { n: 'Arab 92', p: '183 – 211' }
     ]},
-    { id: 'smash', name: 'سماش برجر', note: 'دبل سماش مضغوط على الفحم.', items: [
-      { n: 'Classic Smash Burger', p: '157' },
-      { n: 'Mushromello Burger', p: '178' },
-      { n: 'B and R Burger', p: '169' },
-      { n: 'Nacho Cacho Burger', p: '171', hot: true }
+    { id: 'smash', name: 'سماش برجر', note: 'سماش مضغوط على الفحم.', items: [
+      { n: 'Classic Smash Dubale', p: '190', isNew: true },
+      { n: 'Mushromello Burger', p: '210' },
+      { n: 'B & R Burger', p: '200' },
+      { n: 'Nacho Cacho Burger', p: '210', isNew: true }
     ]},
-    { id: 'chicken', name: 'برجر فراخ', note: '', items: [
-      { n: 'Smoked Chicken Burger', p: '140 – 178' },
-      { n: 'Sweet Pulled Chicken Burger', p: '163 – 192' },
-      { n: 'Fire Chicken Burger', p: '156 – 190' },
-      { n: 'Fire Brid Burger', p: '166 – 185' },
-      { n: 'Cowboy Chicken Burger', p: '156 – 190' },
-      { n: 'Ranch Chicken Burger', p: '157 – 191' },
-      { n: 'Zinger Chicken Burger', p: '138' },
-      { n: 'Ratito Chicken Sandwich', p: '204' },
-      { n: 'Creamy Lava Chicken Sandwich', p: '154 – 189' },
-      { n: 'Chicken Hickory Burger', p: '120' }
+    { id: 'chicken', name: 'برجر فراخ', note: 'الأسعار فولكانو – دراجون.', items: [
+      { n: 'Smoked Chicken', p: '173 – 220' },
+      { n: 'Sweet Pulled Chicken', p: '200 – 233', isNew: true },
+      { n: 'Fire Chicken', p: '198 – 230', hot: true },
+      { n: 'Cowboy Chicken', p: '194 – 230' },
+      { n: 'Ranch Chicken', p: '192 – 227' },
+      { n: 'Zinger Chicken', p: '182' },
+      { n: 'Ratito Chicken', p: '254' },
+      { n: 'Creamy Lava Chicken', p: '194 – 228' },
+      { n: 'Chicken Hickory Burger', p: '154' }
     ]},
     { id: 'big', name: 'ساندوتشات كبيرة', note: 'ساندوتشات تملّي.', items: [
-      { n: 'Chicken Crunchy Sandwich', p: '120' },
-      { n: 'Mega Smoked Ranch Sandwich', p: '182', hot: true },
-      { n: 'Mega Fire Crunchy Sandwich', p: '190' },
-      { n: 'Big Chili Nachos Sandwich', p: '169' }
+      { n: 'Chicken Crunchy', p: '150' },
+      { n: 'Mega Smoked Ranch', p: '217', hot: true },
+      { n: 'Mega Fire Crunchy', p: '226' },
+      { n: 'Big Chili Nachos', p: '205' }
     ]},
     { id: 'mix', name: 'وجبات ميكس', note: 'ميكس لحمة وفراخ مع بعض.', items: [
-      { n: 'Italiano Chicken Meal', p: '191' },
-      { n: 'Hickory Chicken Meal', p: '193' },
-      { n: 'Mushroom Chicken Meal', p: '220' },
-      { n: 'Fire Chicken Strips Meal', p: '195' },
-      { n: 'Smoked Chicken Meal', p: '215' },
-      { n: 'Sweet Chili Chicken', p: '273' },
-      { n: 'Mix Chicken Meal', p: '225' },
-      { n: 'Special Mix Grill Meal', p: '225' },
-      { n: 'Special House Ranch Meal', p: '269' },
-      { n: 'Super Mix Kicks Meal', p: '295', hot: true },
-      { n: 'Mix Queen Meal', p: '268' },
-      { n: 'Mix Beef Meal', p: '298 – 311' }
+      { n: 'Italiano Chicken', p: '241' },
+      { n: 'Hickory Chicken', p: '243' },
+      { n: 'New Mushroom Chicken', p: '265', isNew: true },
+      { n: 'Fire Chicken Strips', p: '243' },
+      { n: 'Smoked Chicken', p: '258' },
+      { n: 'Sweet Chili Chicken', p: '311' },
+      { n: 'Mix Chicken', p: '263' },
+      { n: 'Special Mix Grill', p: '263' },
+      { n: 'Special House Ranch', p: '311' },
+      { n: 'Super Mix Kicks', p: '348', hot: true },
+      { n: 'Mix Queen', p: '305' },
+      { n: 'House Steak', p: '363', isNew: true },
+      { n: 'Mix Beef 180', p: '358' },
+      { n: 'Mix Beef 250', p: '378' }
     ]},
-    { id: 'burgermeal', name: 'وجبات برجر', note: '', items: [
-      { n: 'Mac & Cheese Burger Meal', p: '209' },
-      { n: 'Nachos Burger Meal', p: '199' },
-      { n: 'Sweet and Sour Burger Meal', p: '203' },
-      { n: 'Fatta Burger Meal', p: '232' },
-      { n: 'Super Star Burger Meal', p: '196' },
-      { n: 'Fajita Burger Meal', p: '237' }
+    { id: 'burgermeal', name: 'وجبات برجر', note: 'مع بطاطس ومشروب.', items: [
+      { n: 'Mac & Cheese Burger', p: '251' },
+      { n: 'Nachos Burger', p: '243' },
+      { n: 'Sweet Chinese Burger', p: '253' },
+      { n: 'Fatta Burger', p: '283' },
+      { n: 'Super Star Burger', p: '243' },
+      { n: 'Fahita Burger', p: '283' }
     ]},
-    { id: 'appetizers', name: 'مقبلات', note: '', items: [
-      { n: 'Regular Fries', p: '44 – 51' },
-      { n: 'Family Fries', p: '154 – 199' },
-      { n: 'Cheese Fries', p: '58' },
-      { n: 'Onion Rings', p: '50' },
-      { n: 'Texas Fries', p: '91' },
-      { n: 'Special Fries', p: '87' },
-      { n: 'Coleslaw', p: '30' },
-      { n: 'Chili Crunchy Fries', p: '131' }
+    { id: 'appetizers', name: 'مقبلات', note: 'الحجم M – L.', items: [
+      { n: 'Regular Fries', p: '58 – 66' },
+      { n: 'Family Fries', p: '183 – 249' },
+      { n: 'Cheese Fries', p: '75' },
+      { n: 'Onion Rings', p: '55' },
+      { n: 'Texas Fries', p: '111' },
+      { n: 'Special Fries', p: '108' },
+      { n: 'Coleslaw', p: '39' },
+      { n: 'Chilli Crunchy Fries', p: '161', isNew: true }
     ]},
     { id: 'hotdog', name: 'هوت دوج', note: '', items: [
-      { n: 'Classic Hot Dog', p: '79' },
-      { n: 'Chili Hot Dog', p: '93' }
+      { n: 'Classic Hot Dog', p: '96' },
+      { n: 'Chili Hot Dog', p: '102' }
     ]},
     { id: 'diet', name: 'وجبات دايت', note: 'مشوي مع سلطة أو خضار وريز أو مكرونة.', items: [
-      { n: 'Mix Grill Meal', p: '207' },
-      { n: 'Grilled Chicken Breasts Meal', p: '186' }
+      { n: 'Mix Grill', p: '248' },
+      { n: 'Chicken Meal (250g)', p: '227' }
     ]},
     { id: 'rizo', name: 'ريزو', note: '', items: [
-      { n: 'Rizzo Crispy', p: '109' },
-      { n: 'Rizzo Strips', p: '104' },
-      { n: 'Rizzo Breast', p: '104' }
+      { n: 'Rizo Crispy', p: '135', isNew: true },
+      { n: 'Rizzo Strips', p: '128' },
+      { n: 'Rizo Breast', p: '128' }
     ]},
     { id: 'pasta', name: 'مكرونة', note: '', items: [
-      { n: 'Special Negresco Pasta', p: '130' },
-      { n: 'Negresco Burger Pasta', p: '154' },
-      { n: 'Mac & Cheese Burger Pasta', p: '170' },
-      { n: 'Mac & Cheese Chicken Pasta', p: '160' }
+      { n: 'Special Negresco', p: '158' },
+      { n: 'Negresco Burger', p: '178' },
+      { n: 'Mac & Cheese Burger', p: '214' },
+      { n: 'Mac & Cheese Chicken', p: '206' }
     ]},
     { id: 'kids', name: 'وجبات أطفال', note: 'فرايز وبيبسي ولعبة.', items: [
-      { n: 'Baby Chicken Burger Kids Meal', p: '100' },
-      { n: 'Baby Beef Burger Kids Meal', p: '100' }
+      { n: 'Baby Chicken Burger', p: '124' },
+      { n: 'Baby Beef Burger', p: '124' }
     ]},
     { id: 'drinks', name: 'مشروبات', note: '', items: [
       { n: 'Mineral Water', p: '15' },
@@ -151,6 +151,12 @@
       nm.className = 'mitem__name';
       nm.textContent = it.n;
       body.appendChild(nm);
+      if (it.isNew) {
+        var nw = document.createElement('span');
+        nw.textContent = 'جديد';
+        nw.style.cssText = 'display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;color:#7fe08a;border:1px solid rgba(127,224,138,.35);background:rgba(127,224,138,.08);border-radius:999px;padding:2px 9px';
+        body.appendChild(nw);
+      }
       if (it.hot) {
         var tag = document.createElement('span');
         tag.textContent = 'الأكثر طلبًا';
@@ -204,8 +210,8 @@
   }
 
   if (intro) {
-    // the burger builds itself in ~2.2s, then the name shows and the site opens
-    setTimeout(endIntro, 2800);
+    // 3D intro: the burger builds in 3D for ~15s, then the site opens
+    setTimeout(endIntro, 15000);
     intro.addEventListener('click', endIntro);
     window.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') endIntro();
